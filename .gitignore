@@ -1,0 +1,12 @@
+# Builds e resultados do Xcode
+/build/
+DerivedData/
+*.xcresult/
+*.dSYM/
+
+# Preferências locais do Xcode
+xcuserdata/
+*.xcuserstate
+
+# Metadados do Finder
+.DS_Store
