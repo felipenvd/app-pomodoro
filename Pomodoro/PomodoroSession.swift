@@ -23,6 +23,10 @@ enum Phase: String, CaseIterable, Codable, Identifiable {
         self == .focus ? "Iniciar foco" : "Iniciar pausa"
     }
 
+    var completionTitle: String {
+        self == .focus ? "Foco concluído" : "Pausa concluída"
+    }
+
     var completionMessage: String {
         self == .focus ? "Hora de fazer uma pausa." : "Mais uma sessão de foco quando você quiser."
     }
@@ -78,6 +82,7 @@ struct PomodoroSession: Codable, Equatable {
     private(set) var phase: Phase = .focus
     private(set) var completedFocuses = 0
     private(set) var status: Status = .ready
+    private(set) var completedPhase: Phase?
 
     var running: Running? {
         guard case let .running(running) = status else { return nil }
@@ -108,6 +113,7 @@ struct PomodoroSession: Codable, Equatable {
         guard running == nil else { return }
         let end = now.addingTimeInterval(remaining(at: now, preferences: preferences))
         status = .running(Running(end: end, duration: duration(preferences: preferences)))
+        completedPhase = nil
     }
 
     mutating func pause(at now: Date) {
@@ -130,6 +136,7 @@ struct PomodoroSession: Codable, Equatable {
     mutating func finishIfDue(at now: Date) -> Bool {
         guard let running, now >= running.end else { return false }
 
+        completedPhase = phase
         switch phase {
         case .focus:
             completedFocuses += 1

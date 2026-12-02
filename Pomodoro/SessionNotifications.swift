@@ -1,14 +1,24 @@
+import AppKit
 import Foundation
 import UserNotifications
 
 @MainActor
 final class SessionNotifications: NSObject, UNUserNotificationCenterDelegate {
+    private static let soundFileName = "PomodoroComplete.wav"
+
     private let center = UNUserNotificationCenter.current()
     private var schedules: [UUID: Task<Void, Never>] = [:]
+    private lazy var completionSound = Bundle.main.url(forResource: Self.soundFileName, withExtension: nil)
+        .flatMap { NSSound(contentsOf: $0, byReference: false) }
 
     override init() {
         super.init()
         center.delegate = self
+    }
+
+    func previewSound() {
+        completionSound?.stop()
+        completionSound?.play()
     }
 
     func schedule(_ running: PomodoroSession.Running, phase: Phase, withSound: Bool) {
@@ -32,9 +42,11 @@ final class SessionNotifications: NSObject, UNUserNotificationCenterDelegate {
                 guard !Task.isCancelled, seconds > 0 else { return }
 
                 let content = UNMutableNotificationContent()
-                content.title = phase == .focus ? "Foco concluído" : "\(phase.title) concluída"
+                content.title = phase.completionTitle
                 content.body = phase.completionMessage
-                content.sound = withSound ? .default : nil
+                if withSound {
+                    content.sound = UNNotificationSound(named: UNNotificationSoundName(rawValue: Self.soundFileName))
+                }
 
                 let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, seconds), repeats: false)
                 let request = UNNotificationRequest(identifier: id.uuidString, content: content, trigger: trigger)
@@ -60,6 +72,7 @@ final class SessionNotifications: NSObject, UNUserNotificationCenterDelegate {
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        [.banner, .list, .sound]
+        let visual: UNNotificationPresentationOptions = [.banner, .list]
+        return notification.request.content.sound == nil ? visual : visual.union(.sound)
     }
 }

@@ -25,6 +25,14 @@ struct TimerPanel: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            if let completedPhase = timer.session.completedPhase {
+                Label(completedPhase.completionTitle, systemImage: "checkmark.circle.fill")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(palette.accent)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.bottom, 10)
+            }
+
             phaseHeader
 
             Text(timer.timeText)

@@ -8,7 +8,11 @@ struct PomodoroApp: App {
         MenuBarExtra {
             TimerPanel(timer: timer)
         } label: {
-            if timer.session.status == .ready {
+            if let completedPhase = timer.session.completedPhase {
+                Label(completedPhase.completionTitle, systemImage: "checkmark")
+                    .labelStyle(.iconOnly)
+                    .accessibilityLabel(completedPhase.completionTitle)
+            } else if timer.session.status == .ready {
                 Label("Pomodoro", systemImage: "timer")
                     .labelStyle(.iconOnly)
             } else {

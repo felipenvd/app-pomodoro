@@ -98,6 +98,10 @@ final class PomodoroTimer {
         updateTicker()
     }
 
+    func previewCompletionSound() {
+        notifications.previewSound()
+    }
+
     @discardableResult
     func refresh(at now: Date = .now) -> Bool {
         let finished = session.finishIfDue(at: now)

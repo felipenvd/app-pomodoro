@@ -17,8 +17,8 @@ Um timer de foco na barra de menus do Mac. Abra o painel com um clique, comece a
 | Pausa curta | 5 min | Ao clicar em **Iniciar pausa** depois de um foco |
 | Pausa longa | 15 min | Ao clicar em **Iniciar pausa** depois do quarto foco |
 
-- Pause, continue ou reinicie a fase pelo painel. Cada nova fase aguarda seu clique.
-- Abra **Ajustes** para personalizar as durações e escolher se os avisos terão som. Autorize as notificações do macOS quando solicitado para receber os avisos.
+- Pause, continue ou reinicie a fase pelo painel. Quando ela termina, um ✓ aparece na barra de menus até você iniciar a próxima.
+- Abra **Ajustes** para personalizar as durações, ouvir o toque e escolher se os avisos terão som. Os avisos automáticos seguem as permissões e o modo Foco do macOS.
 - Feche o painel enquanto trabalha. A sessão continua e, ao acordar ou reabrir o app, o timer recalcula o tempo a partir do horário de término.
 - O painel acompanha a aparência clara ou escura do macOS. O app guarda a sessão e suas preferências no próprio Mac e funciona offline.
 

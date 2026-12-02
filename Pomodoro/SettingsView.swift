@@ -15,6 +15,8 @@ struct SettingsView: View {
                 Toggle("Notificar ao fim da fase", isOn: $timer.preferences.notificationsEnabled)
                 Toggle("Tocar som", isOn: $timer.preferences.soundEnabled)
                     .disabled(!timer.preferences.notificationsEnabled)
+
+                Button("Ouvir som", systemImage: "speaker.wave.2", action: timer.previewCompletionSound)
             }
         }
         .formStyle(.grouped)
