@@ -8,12 +8,34 @@ final class SessionNotifications: NSObject, UNUserNotificationCenterDelegate {
 
     private let center = UNUserNotificationCenter.current()
     private var schedules: [UUID: Task<Void, Never>] = [:]
+    private var authorizationRequest: Task<Bool, Error>?
     private lazy var completionSound = Bundle.main.url(forResource: Self.soundFileName, withExtension: nil)
         .flatMap { NSSound(contentsOf: $0, byReference: false) }
 
     override init() {
         super.init()
         center.delegate = self
+    }
+
+    func requestPermissionAfterMigration() {
+        Task {
+            do {
+                let settings = await center.notificationSettings()
+                _ = try await authorizeIfNeeded(settings.authorizationStatus)
+            } catch {
+                NSLog("Pomodoro: não foi possível pedir permissão para avisos: %@", error.localizedDescription)
+            }
+        }
+    }
+
+    private func authorizeIfNeeded(_ status: UNAuthorizationStatus) async throws -> Bool {
+        guard status == .notDetermined else { return status == .authorized }
+        if let authorizationRequest { return try await authorizationRequest.value }
+
+        let request = Task { try await center.requestAuthorization(options: [.alert, .sound]) }
+        authorizationRequest = request
+        defer { authorizationRequest = nil }
+        return try await request.value
     }
 
     func previewSound() {
@@ -31,12 +53,7 @@ final class SessionNotifications: NSObject, UNUserNotificationCenterDelegate {
                 let settings = await center.notificationSettings()
                 guard !Task.isCancelled, running.end > .now else { return }
 
-                if settings.authorizationStatus == .notDetermined {
-                    let granted = try await center.requestAuthorization(options: [.alert, .sound])
-                    guard granted else { return }
-                } else {
-                    guard settings.authorizationStatus == .authorized else { return }
-                }
+                guard try await authorizeIfNeeded(settings.authorizationStatus) else { return }
 
                 let seconds = running.end.timeIntervalSinceNow
                 guard !Task.isCancelled, seconds > 0 else { return }

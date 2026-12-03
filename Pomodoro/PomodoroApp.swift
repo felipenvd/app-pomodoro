@@ -2,7 +2,7 @@ import SwiftUI
 
 @main
 struct PomodoroApp: App {
-    @State private var timer = PomodoroTimer()
+    @State private var timer = PomodoroTimer(migratingFrom: "local.pomodoro.menubar")
 
     var body: some Scene {
         MenuBarExtra {

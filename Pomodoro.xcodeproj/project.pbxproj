@@ -12,7 +12,7 @@
 		A10000000000000000000004 /* SessionNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* SessionNotifications.swift */; };
 		A10000000000000000000005 /* TimerPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* TimerPanel.swift */; };
 		A10000000000000000000006 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* SettingsView.swift */; };
-		A10000000000000000000007 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* AppIcon.icns */; };
+		A10000000000000000000007 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* Assets.xcassets */; };
 		A10000000000000000000008 /* PomodoroComplete.wav in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* PomodoroComplete.wav */; };
 /* End PBXBuildFile section */
 
@@ -24,8 +24,7 @@
 		A20000000000000000000005 /* TimerPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerPanel.swift; sourceTree = "<group>"; };
 		A20000000000000000000006 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		A20000000000000000000007 /* Pomodoro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pomodoro.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A20000000000000000000008 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
-		A20000000000000000000009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000000000000000000008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A20000000000000000000010 /* PomodoroComplete.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = PomodoroComplete.wav; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -56,8 +55,7 @@
 				A20000000000000000000004 /* SessionNotifications.swift */,
 				A20000000000000000000005 /* TimerPanel.swift */,
 				A20000000000000000000006 /* SettingsView.swift */,
-				A20000000000000000000008 /* AppIcon.icns */,
-				A20000000000000000000009 /* Info.plist */,
+				A20000000000000000000008 /* Assets.xcassets */,
 				A20000000000000000000010 /* PomodoroComplete.wav */,
 			);
 			path = Pomodoro;
@@ -111,7 +109,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000007 /* AppIcon.icns in Resources */,
+				A10000000000000000000007 /* Assets.xcassets in Resources */,
 				A10000000000000000000008 /* PomodoroComplete.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -166,15 +164,15 @@
 		A70000000000000000000003 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Pomodoro/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Pomodoro;
 				INFOPLIST_KEY_LSUIElement = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = local.pomodoro.menubar;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.felipenvd.pomodoro;
 				PRODUCT_NAME = Pomodoro;
 			};
 			name = Debug;
@@ -182,15 +180,15 @@
 		A70000000000000000000004 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Pomodoro/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Pomodoro;
 				INFOPLIST_KEY_LSUIElement = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = local.pomodoro.menubar;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.felipenvd.pomodoro;
 				PRODUCT_NAME = Pomodoro;
 			};
 			name = Release;

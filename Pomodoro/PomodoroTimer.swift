@@ -8,6 +8,7 @@ import Observation
 final class PomodoroTimer {
     private static let sessionKey = "pomodoro.session"
     private static let preferencesKey = "pomodoro.preferences"
+    private static let migrationKey = "pomodoro.migratedLegacyDefaults"
 
     private(set) var session: PomodoroSession
     private(set) var secondsRemaining = 0
@@ -33,7 +34,8 @@ final class PomodoroTimer {
     @ObservationIgnored private var ticker: Timer?
     @ObservationIgnored private var wakeObserver: AnyCancellable?
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, migratingFrom legacyDomain: String? = nil) {
+        let migrated = legacyDomain.map { Self.migrateDefaults(from: $0, into: defaults) } ?? false
         self.defaults = defaults
         let decoder = JSONDecoder()
         session = defaults.data(forKey: Self.sessionKey)
@@ -48,6 +50,10 @@ final class PomodoroTimer {
             .sink { [weak self] _ in
                 Task { @MainActor [weak self] in self?.refresh() }
             }
+
+        if migrated && preferences.notificationsEnabled {
+            notifications.requestPermissionAfterMigration()
+        }
     }
 
     var timeText: String {
@@ -139,6 +145,22 @@ final class PomodoroTimer {
     private func scheduleNotification() {
         guard preferences.notificationsEnabled, let running = session.running else { return }
         notifications.schedule(running, phase: session.phase, withSound: preferences.soundEnabled)
+    }
+
+    private static func migrateDefaults(from legacyDomain: String, into defaults: UserDefaults) -> Bool {
+        guard !defaults.bool(forKey: migrationKey) else { return false }
+        defer { defaults.set(true, forKey: migrationKey) }
+
+        guard let legacy = defaults.persistentDomain(forName: legacyDomain) else { return false }
+        var copied = false
+
+        for key in [sessionKey, preferencesKey] where defaults.object(forKey: key) == nil {
+            guard let data = legacy[key] as? Data else { continue }
+            defaults.set(data, forKey: key)
+            copied = true
+        }
+
+        return copied
     }
 
     private func saveSession() {
